@@ -1,0 +1,95 @@
+{
+    "schema_version": "ai-guidance-v1",
+    "dataset_label": "Demo AI-Guided Challan Dataset",
+    "official_portal_url": "https://echallan.parivahan.gov.in",
+    "guidance_playbooks": {
+      "Pending": {
+        "goal": "Verify details on the official portal and decide between payment or dispute.",
+        "steps": [
+          "Check the challan number, date, and location on Parivahan.",
+          "If valid, pay online and save the receipt.",
+          "If incorrect, collect proof or location history and check grievance or court options."
+        ],
+        "questions": [
+          "Were you at that location at that time?",
+          "Was the vehicle registered in your name at the time?"
+        ]
+      },
+      "Court": {
+        "goal": "Handle the Virtual Court or Lok Adalat process safely.",
+        "steps": [
+          "Do not assume standard online checkout works for court-referred challans.",
+          "Check the court status using the challan number."
+        ],
+        "questions": [
+          "Did you receive a court reference number in an SMS or notice?"
+        ]
+      },
+      "Paid": {
+        "goal": "Keep the payment record safe.",
+        "steps": [
+          "Download or screenshot the payment receipt for future reference."
+        ],
+        "questions": []
+      }
+    },
+    "vehicles": [
+      {
+        "vehicle_number": "HR26DK1234",
+        "vehicle_class": "LMV (Car)",
+        "rto_office": "Gurugram RTO",
+        "challans": [
+          {
+            "challan_number": "HR2026001122",
+            "offense": "Overspeeding",
+            "date": "2026-11-14",
+            "location": "NH-48 Hero Honda Chowk, HR",
+            "amount_inr": 2000,
+            "status": "Pending",
+            "ai_hint": "Check the highway speed limit and verify the timestamp."
+          },
+          {
+            "challan_number": "HR2026001890",
+            "offense": "Seatbelt Not Worn",
+            "date": "2026-12-02",
+            "location": "Golf Course Road, HR",
+            "amount_inr": 1000,
+            "status": "Pending",
+            "ai_hint": "Verify the driver and front-passenger seatbelt rule."
+          }
+        ]
+      },
+      {
+        "vehicle_number": "RJ14CV8821",
+        "vehicle_class": "LMV (Car)",
+        "rto_office": "Jaipur RTO",
+        "challans": [
+          {
+            "challan_number": "RJ2026005902",
+            "offense": "Wrong Side Driving",
+            "date": "2026-10-27",
+            "location": "MI Road, Jaipur, RJ",
+            "amount_inr": 5000,
+            "status": "Court",
+            "ai_hint": "This challan is forwarded to court; check its court status first."
+          }
+        ]
+      },
+      {
+        "vehicle_number": "DL10AB1234",
+        "vehicle_class": "LMV (Car)",
+        "rto_office": "Rajouri Garden RTO",
+        "challans": [
+          {
+            "challan_number": "DL2026009811",
+            "offense": "Red Light Jump",
+            "date": "2026-09-02",
+            "location": "ITO Crossing, DL",
+            "amount_inr": 1000,
+            "status": "Paid",
+            "ai_hint": "Already marked as paid; keep the receipt safely."
+          }
+        ]
+      }
+    ]
+  }
